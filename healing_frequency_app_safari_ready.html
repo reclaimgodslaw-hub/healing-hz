@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Frequency Tone App</title>
+  <style>
+    body{
+      margin:0;padding:20px;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      background:#071226;color:#eef2ff;
+    }
+    .wrap{max-width:760px;margin:0 auto;}
+    h1{font-size:44px;line-height:1.05;margin:10px 0 14px;}
+    p{color:#b8c3da;line-height:1.5}
+    .card{
+      background:#091833;
+      border:1px solid #284064;
+      border-radius:20px;
+      padding:18px;
+      margin-top:18px;
+      box-shadow:0 8px 30px rgba(0,0,0,.25);
+    }
+    label{display:block;margin:0 0 8px;color:#d8e2f5;font-size:15px}
+    select,input[type=number],input[type=range]{
+      width:100%;
+      font-size:22px;
+      border-radius:14px;
+      border:1px solid #37527a;
+      background:#17263e;
+      color:#fff;
+      padding:14px 16px;
+    }
+    input[type=range]{padding:10px 0}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    button{
+      border:0;border-radius:16px;padding:16px 20px;
+      font-size:20px;font-weight:700;cursor:pointer;
+    }
+    .play{background:#29d35f;color:#07220f}
+    .stop{background:#ff4c4c;color:#fff}
+    .custom{background:#41b8ef;color:#06243a}
+    .info{
+      margin-top:18px;padding:16px;border-radius:16px;
+      background:#050d1b;border:1px solid #233b5e;
+    }
+    .hz{font-size:40px;font-weight:800;margin:6px 0}
+    .tag{
+      display:inline-block;background:#0f2741;color:#7fd3ff;
+      padding:8px 12px;border-radius:999px;border:1px solid #28517d;font-size:14px;
+    }
+    .status{margin-top:12px;color:#dbe6ff;min-height:24px;font-size:18px}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    .quick button{
+      width:100%;text-align:left;background:#0c1a31;color:#fff;
+      border:1px solid #264466;border-radius:14px;margin-top:10px;padding:14px 16px;font-size:18px;font-weight:600;
+    }
+    .quick small{display:block;color:#afbdd8;font-weight:500;margin-top:4px;font-size:14px;line-height:1.4}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Healing Frequency<br>Selector</h1>
+  <p>Choose a preset or enter your own tone. These labels are common wellness and meditation associations, not medical claims.</p>
+
+  <div class="card">
+    <label for="preset">Choose a frequency preset</label>
+    <select id="preset">
+      <option value="7.83|Grounding / Schumann resonance|Often associated with grounding and calm.|Earth / relaxation">7.83 Hz — Grounding / Schumann resonance</option>
+      <option value="10|Calm focus|Commonly grouped with alert but relaxed states.|Brainwave-style">10 Hz — Calm focus</option>
+      <option value="20|Mental clarity|Often used for focus and uplift.|Brainwave-style">20 Hz — Mental clarity</option>
+      <option value="24|Immune support label|Commonly listed in wellness charts.|Wellness chart">24 Hz — Immune support label</option>
+      <option value="40|Focus / cognition|Often discussed in concentration audio.|Brainwave-style">40 Hz — Focus / cognition</option>
+      <option value="174|Pain relief label|Traditionally labeled for comfort and soothing.|Solfeggio-style">174 Hz — Pain relief label</option>
+      <option value="285|Tissue healing label|Often associated with recovery and repair.|Solfeggio-style">285 Hz — Tissue healing label</option>
+      <option value="396|Release fear / stress|Common meditation label for emotional release.|Solfeggio-style">396 Hz — Release fear / stress</option>
+      <option value="417|Reset / change|Often used for transition and clearing old patterns.|Solfeggio-style">417 Hz — Reset / change</option>
+      <option value="432|Relaxation / natural tuning|Popular alternative tuning frequency for calm listening.|Tuning">432 Hz — Relaxation / natural tuning</option>
+      <option value="440|Standard concert pitch|Useful reference tone and tuning standard.|Tuning">440 Hz — Standard concert pitch</option>
+      <option value="528|Transformation / restoration|One of the most popular meditation frequencies.|Solfeggio-style" selected>528 Hz — Transformation / restoration</option>
+      <option value="639|Harmony / connection|Often labeled for relationships and balance.|Solfeggio-style">639 Hz — Harmony / connection</option>
+      <option value="741|Detox / cleansing label|Commonly used in cleansing-themed playlists.|Solfeggio-style">741 Hz — Detox / cleansing label</option>
+      <option value="852|Inner clarity|Often associated with intuition and perspective.|Solfeggio-style">852 Hz — Inner clarity</option>
+      <option value="963|Higher awareness|Popular in deep meditation tracks.|Solfeggio-style">963 Hz — Higher awareness</option>
+    </select>
+
+    <div class="grid">
+      <div>
+        <label for="customHz" style="margin-top:14px">Custom frequency (Hz)</label>
+        <input id="customHz" type="number" value="528" min="1" max="20000" step="0.01" />
+      </div>
+      <div>
+        <label for="vol" style="margin-top:14px">Volume</label>
+        <input id="vol" type="range" min="0" max="100" value="20" />
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="play" id="playBtn">Play Tone</button>
+      <button class="stop" id="stopBtn">Stop</button>
+      <button class="custom" id="customBtn">Use Custom Frequency</button>
+    </div>
+
+    <div class="status" id="status">Ready.</div>
+
+    <div class="info">
+      <div class="tag" id="cat">Solfeggio-style</div>
+      <div class="hz" id="hzText">528 Hz</div>
+      <div id="nameText" style="font-size:24px;font-weight:700">Transformation / restoration</div>
+      <p id="descText" style="margin:10px 0 0">One of the most popular meditation frequencies.</p>
+    </div>
+  </div>
+
+  <div class="card quick">
+    <div style="font-size:20px;font-weight:700;margin-bottom:4px">Quick presets</div>
+    <button onclick="choosePresetByHz(174)">174 Hz<small>Pain relief label</small></button>
+    <button onclick="choosePresetByHz(285)">285 Hz<small>Tissue healing label</small></button>
+    <button onclick="choosePresetByHz(396)">396 Hz<small>Release fear / stress</small></button>
+    <button onclick="choosePresetByHz(417)">417 Hz<small>Reset / change</small></button>
+    <button onclick="choosePresetByHz(432)">432 Hz<small>Relaxation / natural tuning</small></button>
+    <button onclick="choosePresetByHz(528)">528 Hz<small>Transformation / restoration</small></button>
+    <button onclick="choosePresetByHz(639)">639 Hz<small>Harmony / connection</small></button>
+    <button onclick="choosePresetByHz(741)">741 Hz<small>Detox / cleansing label</small></button>
+    <button onclick="choosePresetByHz(852)">852 Hz<small>Inner clarity</small></button>
+    <button onclick="choosePresetByHz(963)">963 Hz<small>Higher awareness</small></button>
+  </div>
+
+  <div class="card">
+    <div style="font-size:18px;font-weight:700;margin-bottom:8px">Important note for iPhone</div>
+    <p style="margin:0">If you open this inside a file preview or chat preview, JavaScript audio may be blocked. Download it and open it in Safari for the buttons and sound to work correctly.</p>
+  </div>
+</div>
+
+<script>
+  var preset = document.getElementById('preset');
+  var customHz = document.getElementById('customHz');
+  var vol = document.getElementById('vol');
+  var statusEl = document.getElementById('status');
+  var hzText = document.getElementById('hzText');
+  var nameText = document.getElementById('nameText');
+  var descText = document.getElementById('descText');
+  var cat = document.getElementById('cat');
+
+  var audioCtx = null;
+  var osc = null;
+  var gain = null;
+  var currentHz = 528;
+
+  function parsePresetValue(v){
+    var parts = v.split('|');
+    return { hz: parseFloat(parts[0]), name: parts[1], desc: parts[2], category: parts[3] };
+  }
+
+  function updateDisplayFromPreset(){
+    var item = parsePresetValue(preset.value);
+    currentHz = item.hz;
+    customHz.value = item.hz;
+    hzText.textContent = item.hz + ' Hz';
+    nameText.textContent = item.name;
+    descText.textContent = item.desc;
+    cat.textContent = item.category;
+    statusEl.textContent = 'Selected ' + item.hz + ' Hz.';
+  }
+
+  function choosePresetByHz(hz){
+    for (var i = 0; i < preset.options.length; i++){
+      if (parseFloat(preset.options[i].value.split('|')[0]) === hz){
+        preset.selectedIndex = i;
+        updateDisplayFromPreset();
+        return;
+      }
+    }
+  }
+
+  async function initAudio(){
+    if (!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended'){
+      await audioCtx.resume();
+    }
+    if (!gain){
+      gain = audioCtx.createGain();
+      gain.gain.value = parseFloat(vol.value) / 100;
+      gain.connect(audioCtx.destination);
+    }
+  }
+
+  function stopTone(){
+    if (osc){
+      try { osc.stop(); } catch(e){}
+      try { osc.disconnect(); } catch(e){}
+      osc = null;
+      statusEl.textContent = 'Stopped.';
+    }
+  }
+
+  async function playTone(hz){
+    await initAudio();
+    stopTone();
+    osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(hz, audioCtx.currentTime);
+    gain.gain.setValueAtTime(parseFloat(vol.value) / 100, audioCtx.currentTime);
+    osc.connect(gain);
+    osc.start();
+    statusEl.textContent = 'Playing ' + hz + ' Hz.';
+  }
+
+  preset.addEventListener('change', updateDisplayFromPreset);
+
+  document.getElementById('customBtn').addEventListener('click', function(){
+    var hz = parseFloat(customHz.value);
+    if (!hz || hz <= 0){ alert('Enter a valid frequency.'); return; }
+    currentHz = hz;
+    hzText.textContent = hz + ' Hz';
+    nameText.textContent = 'Custom tone';
+    descText.textContent = 'User-entered frequency for testing or listening.';
+    cat.textContent = 'Custom';
+    statusEl.textContent = 'Custom frequency selected: ' + hz + ' Hz.';
+  });
+
+  document.getElementById('playBtn').addEventListener('click', async function(){
+    var hz = parseFloat(customHz.value) || currentHz;
+    try {
+      await playTone(hz);
+    } catch (e) {
+      statusEl.textContent = 'Audio is blocked in this preview. Open in Safari.';
+    }
+  });
+
+  document.getElementById('stopBtn').addEventListener('click', stopTone);
+
+  vol.addEventListener('input', function(){
+    if (gain && audioCtx){
+      gain.gain.setValueAtTime(parseFloat(vol.value) / 100, audioCtx.currentTime);
+    }
+    statusEl.textContent = 'Volume set to ' + vol.value + '%.';
+  });
+
+  updateDisplayFromPreset();
+</script>
+</body>
+</html>
